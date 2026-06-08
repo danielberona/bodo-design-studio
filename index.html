@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BODØ Design Studio — Diseño de interiores en Medellín</title>
+<script>document.documentElement.classList.add('js');</script>
+<meta name="description" content="BODØ Design Studio. Estudio de diseño de interiores en Medellín, Colombia. Diseñamos espacios para crear memorias. Interiorismo, render 3D, mobiliario a medida." />
+<meta name="keywords" content="estudio de diseño de interiores Medellín, interiorismo, diseño interior Colombia, BODØ" />
+<meta property="og:title" content="BODØ Design Studio" />
+<meta property="og:description" content="Diseñamos espacios para crear memorias." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0D0D0D;
+  --bg-2:#121212;
+  --surface:#1A1A1A;
+  --surface-2:#1C1C1C;
+  --line:#2A2A2A;
+  --line-soft:#222222;
+  --text:#F5F0EB;
+  --text-dim:#9A938B;
+  --text-faint:#6A645E;
+  --warm:#C8A882;
+  --terra:#D4692A;
+  --cream:#EDE8E0;
+  --display:'Cormorant Garamond', Georgia, serif;
+  --sans:'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --maxw:1320px;
+  --gut:clamp(20px, 5vw, 64px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--terra);color:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+
+/* ---------- typographic helpers ---------- */
+.eyebrow{
+  font-family:var(--sans);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--text-dim);
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--terra)}
+.paren{color:var(--terra)}
+.serif{font-family:var(--display)}
+.display{
+  font-family:var(--display);
+  font-weight:500;
+  line-height:.98;
+  letter-spacing:-.01em;
+}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px var(--gut);
+  transition:background .5s ease, padding .5s ease, border-color .5s ease;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(13,13,13,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  padding-top:16px;padding-bottom:16px;
+  border-bottom:1px solid var(--line-soft);
+}
+.brand{font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:.04em;line-height:1}
+.brand sup{font-size:9px;vertical-align:super;color:var(--text-dim);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:38px}
+.nav-links a.nlink{
+  font-size:13px;letter-spacing:.06em;color:var(--text-dim);
+  position:relative;padding:4px 0;transition:color .3s ease;
+}
+.nav-links a.nlink:hover{color:var(--text)}
+.nav-links a.nlink::after{
+  content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--terra);transition:width .3s ease;
+}
+.nav-links a.nlink:hover::after{width:100%}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:500;letter-spacing:.04em;
+  color:var(--text);
+  border:1px solid var(--line);
+  padding:11px 20px;border-radius:999px;
+  transition:border-color .35s ease, background .35s ease, color .35s ease;
+}
+.wa-btn:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+.wa-btn .dot{width:7px;height:7px;border-radius:50%;background:#46c25a;box-shadow:0 0 0 4px rgba(70,194,90,.18)}
+.wa-btn:hover .dot{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.burger{display:none;flex-direction:column;gap:6px;width:34px;height:34px;align-items:flex-end;justify-content:center;cursor:pointer;background:none;border:none}
+.burger span{display:block;height:1.5px;background:var(--text);transition:all .35s ease}
+.burger span:nth-child(1){width:26px}
+.burger span:nth-child(2){width:18px}
+.burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);width:26px}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);width:26px}
+
+/* mobile sheet */
+.mobile-menu{
+  position:fixed;inset:0;z-index:99;background:var(--bg);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 var(--gut);
+  transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);
+  pointer-events:none;
+}
+.mobile-menu.open{transform:translateY(0);pointer-events:auto}
+.mobile-menu a{
+  font-family:var(--display);font-size:clamp(42px,13vw,76px);font-weight:500;line-height:1.05;
+  padding:8px 0;color:var(--text);opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;
+}
+.mobile-menu.open a{opacity:1;transform:none}
+.mobile-menu.open a:nth-child(1){transition-delay:.12s}
+.mobile-menu.open a:nth-child(2){transition-delay:.18s}
+.mobile-menu.open a:nth-child(3){transition-delay:.24s}
+.mobile-menu.open a:nth-child(4){transition-delay:.30s}
+.mobile-menu.open a:nth-child(5){transition-delay:.36s}
+.mobile-menu .mm-meta{margin-top:40px;font-family:var(--sans);font-size:13px;color:var(--text-dim);letter-spacing:.04em;opacity:0;transition:opacity .5s .5s}
+.mobile-menu.open .mm-meta{opacity:1}
+
+/* ---------- real image wrapper ---------- */
+.img-cover{
+  position:relative;overflow:hidden;
+  width:100%;height:100%;
+}
+.img-cover img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform 1.1s cubic-bezier(.2,.6,.2,1);
+}
+
+/* ---------- reveal ---------- */
+.reveal{transition:opacity 1s cubic-bezier(.2,.6,.2,1),transform 1s cubic-bezier(.2,.6,.2,1)}
+.js .reveal{opacity:0;transform:translateY(28px)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,13,13,.45) 0%,rgba(13,13,13,.1) 35%,rgba(13,13,13,.72) 82%,var(--bg) 100%)}
+.hero-bg img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center 40%;
+  scale:1.04;
+  transition:scale 8s ease-out;
+}
+.hero-bg img.loaded{scale:1}
+.hero-inner{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vh,84px);padding-top:130px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:26px}
+.hero-meta span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim)}
+.hero-meta span .paren{color:var(--terra)}
+.hero h1{
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(46px,7.8vw,112px);line-height:.96;letter-spacing:-.015em;
+  max-width:15ch;
+}
+.hero h1 em{font-style:italic;color:var(--warm)}
+.hero-foot{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(28px,4vh,46px);
+}
+.hero-foot p{max-width:42ch;color:var(--text-dim);font-size:15px}
+.scroll-cue{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-faint)}
+.scroll-cue .bar{width:1px;height:46px;background:linear-gradient(var(--terra),transparent);position:relative;overflow:hidden}
+.scroll-cue .bar::after{content:"";position:absolute;top:-50%;left:0;width:100%;height:50%;background:var(--cream);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{top:-50%}60%,100%{top:120%}}
+.wordmark-ghost{
+  position:absolute;right:var(--gut);bottom:6%;z-index:1;
+  font-family:var(--sans);font-weight:700;font-size:clamp(120px,22vw,360px);
+  color:rgba(245,240,235,.04);line-height:.8;pointer-events:none;letter-spacing:-.03em;
+}
+
+/* ---------- MARQUEE strip ---------- */
+.manifesto{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:var(--bg-2);padding:34px 0;overflow:hidden}
+.marquee{display:flex;gap:0;white-space:nowrap;width:max-content;animation:marq 38s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(26px,3.6vw,46px);font-weight:500;color:var(--text);padding:0 38px;display:inline-flex;align-items:center}
+.marquee .dot{width:7px;height:7px;border-radius:50%;background:var(--terra);align-self:center}
+.marquee .dim{color:var(--text-faint)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- section frame ---------- */
+section{position:relative}
+.sec-pad{padding:clamp(80px,12vh,150px) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head h2{font-family:var(--display);font-weight:500;font-size:clamp(38px,6.4vw,82px);line-height:.96;letter-spacing:-.01em}
+.sec-head .idx{font-size:12px;letter-spacing:.2em;color:var(--text-faint)}
+.sec-head p{max-width:38ch;color:var(--text-dim);font-size:15px}
+
+/* ---------- PROJECTS ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px}
+.filters button{
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.05em;color:var(--text-dim);
+  background:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;
+  transition:all .3s ease;
+}
+.filters button:hover{color:var(--text);border-color:var(--text-faint)}
+.filters button.active{background:var(--cream);color:#111;border-color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,22px)}
+.card{position:relative;cursor:pointer;overflow:hidden}
+.card .img-cover{transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.card:hover .img-cover img{transform:scale(1.045)}
+.card .meta{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
+  background:linear-gradient(transparent,rgba(8,8,8,.75));}
+.card .meta h3{font-family:var(--display);font-size:clamp(24px,2.4vw,34px);font-weight:500;line-height:1}
+.card .meta .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);white-space:nowrap;display:block;margin-bottom:7px}
+.card .arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(245,240,235,.35);display:grid;place-items:center;color:var(--text);flex:none;transition:background .35s,border-color .35s,transform .45s;backdrop-filter:blur(2px)}
+.card:hover .arrow{background:var(--terra);border-color:var(--terra);transform:rotate(-45deg)}
+.card .arrow svg{width:15px;height:15px}
+.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.r-tall{aspect-ratio:4/5}.r-wide{aspect-ratio:16/10}.r-sq{aspect-ratio:1/1}.r-big{aspect-ratio:16/11}
+.card.hide{display:none}
+
+/* ---------- SERVICES ---------- */
+.services{border-top:1px solid var(--line-soft)}
+.srv{display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line-soft);transition:padding .4s ease}
+.srv:hover{padding-left:14px;padding-right:14px}
+.srv .num{font-family:var(--display);font-size:22px;color:var(--text-faint)}
+.srv .body h3{font-family:var(--display);font-size:clamp(26px,3.4vw,42px);font-weight:500;line-height:1.04}
+.srv .body p{color:var(--text-dim);font-size:14.5px;margin-top:8px;max-width:54ch}
+.srv .plus{font-size:26px;color:var(--text-faint);transition:transform .45s ease,color .3s}
+.srv:hover .plus{transform:rotate(90deg);color:var(--terra)}
+.srv:hover .body h3{color:var(--warm)}
+
+/* ---------- ABOUT ---------- */
+.about{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,90px);align-items:center}
+.about-copy h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.4vw,54px);line-height:1.04;letter-spacing:-.01em;margin-bottom:32px}
+.about-copy p{color:var(--text-dim);font-size:16px;margin-bottom:18px;max-width:50ch}
+.about-copy p strong{color:var(--text);font-weight:500}
+.stats{display:flex;gap:clamp(28px,5vw,64px);margin-top:42px;flex-wrap:wrap}
+.stat .n{font-family:var(--display);font-size:clamp(40px,5vw,64px);font-weight:500;line-height:1;color:var(--cream)}
+.stat .n .paren{color:var(--terra)}
+.stat .l{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-top:8px}
+.about-photo{position:relative}
+.about-photo .img-cover{aspect-ratio:4/5;width:100%}
+.about-photo .badge{position:absolute;top:-18px;left:-18px;z-index:2;background:var(--terra);color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;font-weight:500}
+
+/* ---------- FAQ ---------- */
+.faq-list{border-top:1px solid var(--line-soft)}
+.faq-item{border-bottom:1px solid var(--line-soft)}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;color:var(--text);font-family:var(--display);font-size:clamp(20px,2.6vw,30px);font-weight:500;line-height:1.15;transition:color .3s}
+.faq-q:hover{color:var(--warm)}
+.faq-q .sign{flex:none;width:30px;height:30px;position:relative}
+.faq-q .sign::before,.faq-q .sign::after{content:"";position:absolute;background:var(--terra);transition:transform .4s ease,opacity .3s}
+.faq-q .sign::before{top:50%;left:0;width:100%;height:1.5px;transform:translateY(-50%)}
+.faq-q .sign::after{left:50%;top:0;width:1.5px;height:100%;transform:translateX(-50%)}
+.faq-item.open .sign::after{transform:translateX(-50%) scaleY(0);opacity:0}
+.faq-a{overflow:hidden;max-height:0;transition:max-height .5s ease}
+.faq-a p{color:var(--text-dim);font-size:15.5px;padding-bottom:28px;max-width:64ch}
+
+/* ---------- CONTACT ---------- */
+.contact{background:var(--cream);color:#171411}
+.contact .eyebrow{color:#7a6f63}
+.contact .eyebrow::before{background:var(--terra)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px)}
+.contact h2{font-family:var(--display);font-weight:500;font-size:clamp(40px,6vw,80px);line-height:.96;letter-spacing:-.01em;color:#171411}
+.contact h2 .paren{color:var(--terra)}
+.contact .lead{color:#5c534a;font-size:16px;margin-top:22px;max-width:40ch}
+.contact-detail{margin-top:40px;display:flex;flex-direction:column;gap:18px}
+.contact-detail a,.contact-detail span{display:flex;align-items:center;gap:14px;font-size:15px;color:#2a241f}
+.contact-detail .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a7f72;width:90px;flex:none}
+.wa-cta{display:inline-flex;align-items:center;gap:12px;margin-top:34px;background:#171411;color:var(--cream);font-size:15px;font-weight:500;padding:18px 28px;border-radius:999px;transition:background .35s ease,transform .35s ease}
+.wa-cta:hover{background:var(--terra);transform:translateY(-2px)}
+.wa-cta .dot{width:8px;height:8px;border-radius:50%;background:#46c25a}
+.form{display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a7f72}
+.field input,.field textarea{font-family:var(--sans);font-size:15px;color:#171411;background:transparent;border:none;border-bottom:1px solid #c9bfb1;padding:10px 0;transition:border-color .3s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--terra)}
+.field textarea{resize:vertical;min-height:80px}
+.form .submit{align-self:flex-start;margin-top:8px;background:#171411;color:var(--cream);border:none;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.04em;padding:16px 34px;border-radius:999px;transition:background .35s,transform .35s}
+.form .submit:hover{background:var(--terra);transform:translateY(-2px)}
+
+/* ---------- FOOTER ---------- */
+.footer{background:var(--bg);padding-top:clamp(70px,9vh,120px)}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:60px;border-bottom:1px solid var(--line-soft)}
+.foot-col h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin-bottom:20px}
+.foot-col a{display:block;color:var(--text-dim);font-size:14.5px;padding:6px 0;transition:color .3s}
+.foot-col a:hover{color:var(--terra)}
+.foot-lead{font-family:var(--display);font-size:clamp(24px,3vw,34px);font-weight:500;line-height:1.1;max-width:18ch;color:var(--text)}
+.foot-lead .paren{color:var(--terra)}
+.bigmark{font-family:var(--sans);font-weight:700;font-size:clamp(90px,26vw,420px);line-height:.78;letter-spacing:-.03em;color:var(--text);text-align:center;padding:48px 0 18px;position:relative}
+.bigmark sup{font-size:.18em;vertical-align:super;color:var(--terra)}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:26px 0;border-top:1px solid var(--line-soft)}
+.foot-bottom span{font-size:12.5px;color:var(--text-faint);letter-spacing:.03em}
+
+@media (max-width:980px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .nav .wa-btn{display:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .span-7,.span-5,.span-6,.span-4,.span-8{grid-column:span 12}
+  .wordmark-ghost{display:none}
+}
+@media (max-width:560px){
+  .srv{grid-template-columns:40px 1fr auto;gap:14px}
+  .foot-top{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(44px,13vw,72px)}
+  .filters{margin-bottom:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">BODØ<sup>™</sup></a>
+  <div class="nav-links">
+    <a class="nlink" href="#projects">(PRO)JECTS</a>
+    <a class="nlink" href="#services">Servicios</a>
+    <a class="nlink" href="#about">Estudio</a>
+    <a class="nlink" href="#faq">FAQ</a>
+    <a class="nlink" href="#contact">Contacto</a>
+  </div>
+  <a class="wa-btn" href="https://wa.link/zkaibi" target="_blank" rel="noopener"><span class="dot"></span>WhatsApp</a>
+  <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#projects">(PRO)JECTS</a>
+  <a href="#services">Servicios</a>
+  <a href="#about">Estudio</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contacto</a>
+  <div class="mm-meta">wa.link/zkaibi · @bododesign_studio · Medellín — Col</div>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg">
+    <img src="images/img_hero.jpg" alt="Proyecto CEDROS — Cocina y comedor" id="heroBg" />
+  </div>
+  <div class="wordmark-ghost" aria-hidden="true">BØ</div>
+  <div class="hero-inner wrap">
+    <div class="hero-meta reveal">
+      <span><span class="paren">(</span>In<span class="paren">)</span>terior studio design</span>
+      <span>EST. 2024</span>
+      <span>Medellín — Colombia</span>
+    </div>
+    <h1 class="reveal d1">Diseñamos<br/>espacios para<br/>crear <em>memorias</em>.</h1>
+    <div class="hero-foot">
+      <p class="reveal d2">Estudio de interiorismo dedicado a crear ambientes atemporales — donde la arquitectura, la luz y el detalle conviven en equilibrio.</p>
+      <div class="scroll-cue reveal d3"><span class="bar"></span>Scroll</div>
+    </div>
+  </div>
+</header>
+
+<!-- MANIFESTO MARQUEE -->
+<section class="manifesto" aria-hidden="true">
+  <div class="marquee">
+    <span>We are building something that goes beyond spaces</span><span class="dot"></span>
+    <span class="dim serif">Interiorismo</span><span class="dot"></span>
+    <span>Diseñamos espacios para crear memorias</span><span class="dot"></span>
+    <span class="dim serif">( CE )DROS</span><span class="dot"></span>
+    <span>We are building something that goes beyond spaces</span><span class="dot"></span>
+    <span class="dim serif">Interiorismo</span><span class="dot"></span>
+    <span>Diseñamos espacios para crear memorias</span><span class="dot"></span>
+    <span class="dim serif">( CE )DROS</span><span class="dot"></span>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec-pad" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow reveal" style="margin-bottom:20px">Portafolio</div>
+        <h2 class="display reveal d1"><span class="paren">(</span>PRO<span class="paren">)</span>JECTS</h2>
+      </div>
+      <p class="reveal d2">Una selección de espacios diseñados con intención. Cada proyecto, una historia construida en torno a quien lo habita.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="active" data-filter="all">Todos</button>
+      <button data-filter="residencial">Residencial</button>
+      <button data-filter="comercial">Comercial</button>
+      <button data-filter="hospitality">Hospitality</button>
+      <button data-filter="render">Render 3D</button>
+    </div>
+
+    <div class="grid" id="projectGrid">
+      <article class="card span-7 reveal" data-cat="residencial">
+        <div class="img-cover r-big">
+          <img src="images/img_salas.jpg" alt="(CE)DROS — Salas y hall de acceso" loading="lazy" decoding="async" />
+        </div>
+        <div class="meta">
+          <div><div class="tag">Residencial · Medellín</div><h3 class="serif"><span class="paren">(</span>CE<span class="paren">)</span>DROS</h3></div>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card span-5 reveal d1" data-cat="residencial">
+        <div class="img-cover r-big">
+          <img src="images/img_dining.jpg" alt="(CE)DROS — Comedor con iluminación cálida" loading="lazy" decoding="async" />
+        </div>
+        <div class="meta">
+          <div><div class="tag">Residencial · Medellín</div><h3 class="serif"><span class="paren">(</span>NOR<span class="paren">)</span>TE</h3></div>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card span-4 reveal" data-cat="hospitality">
+        <div class="img-cover r-tall">
+          <img src="images/img_bath.jpg" alt="(LU)NA — Suite con baño spa" loading="lazy" decoding="async" />
+        </div>
+        <div class="meta">
+          <div><div class="tag">Hospitality</div><h3 class="serif"><span class="paren">(</span>LU<span class="paren">)</span>NA</h3></div>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card span-4 reveal d1" data-cat="residencial">
+        <div class="img-cover r-tall">
+          <img src="images/img_kitchen2.jpg" alt="(RO)BLE — Cocina con equipos integrados" loading="lazy" decoding="async" />
+        </div>
+        <div class="meta">
+          <div><div class="tag">Residencial</div><h3 class="serif"><span class="paren">(</span>RO<span class="paren">)</span>BLE</h3></div>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card span-4 reveal d2" data-cat="render">
+        <div class="img-cover r-tall">
+          <img src="images/img_plan.jpg" alt="(VI)STA — Planta arquitectónica CEDROS" loading="lazy" decoding="async" />
+        </div>
+        <div class="meta">
+          <div><div class="tag">Render 3D</div><h3 class="serif"><span class="paren">(</span>VI<span class="paren">)</span>STA</h3></div>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card span-6 reveal" data-cat="residencial">
+        <div class="img-cover r-wide">
+          <img src="images/img_bedrooms.jpg" alt="(AT)RIO — Habitaciones con vistas al jardín" loading="lazy" decoding="async" />
+        </div>
+        <div class="meta">
+          <div><div class="tag">Residencial</div><h3 class="serif"><span class="paren">(</span>AT<span class="paren">)</span>RIO</h3></div>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card span-6 reveal d1" data-cat="comercial">
+        <div class="img-cover r-wide">
+          <img src="images/img_hero.jpg" alt="(SA)VIA — Cocina y comedor social" loading="lazy" decoding="async" style="object-position:center 30%" />
+        </div>
+        <div class="meta">
+          <div><div class="tag">Comercial</div><h3 class="serif"><span class="paren">(</span>SA<span class="paren">)</span>VIA</h3></div>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec-pad services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow reveal" style="margin-bottom:20px">Qué hacemos</div>
+        <h2 class="display reveal d1"><span class="paren">(</span>WHAT WE<span class="paren">)</span> DO?</h2>
+      </div>
+      <p class="reveal d2">Acompañamos cada proyecto de principio a fin — del concepto al último detalle instalado.</p>
+    </div>
+
+    <div class="srv-list">
+      <div class="srv reveal"><div class="num">01</div><div class="body"><h3 class="serif">Interiorismo & Diseño de espacios</h3><p>Proyectos integrales de interior: distribución, materialidad, iluminación y atmósfera.</p></div><div class="plus">+</div></div>
+      <div class="srv reveal"><div class="num">02</div><div class="body"><h3 class="serif">Diseño arquitectónico</h3><p>Intervención y planeación de espacios desde la lógica arquitectónica del lugar.</p></div><div class="plus">+</div></div>
+      <div class="srv reveal"><div class="num">03</div><div class="body"><h3 class="serif">Render & Visualización 3D</h3><p>Imágenes fotorrealistas para ver, sentir y decidir el espacio antes de construirlo.</p></div><div class="plus">+</div></div>
+      <div class="srv reveal"><div class="num">04</div><div class="body"><h3 class="serif">Mobiliario a medida</h3><p>Piezas diseñadas y fabricadas para el proyecto — funcionales, atemporales, únicas.</p></div><div class="plus">+</div></div>
+      <div class="srv reveal"><div class="num">05</div><div class="body"><h3 class="serif">Asesoría & Styling</h3><p>Curaduría de acabados, materiales y objeto para dar el carácter final al espacio.</p></div><div class="plus">+</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec-pad about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy">
+        <div class="eyebrow reveal" style="margin-bottom:24px">El estudio</div>
+        <h2 class="reveal d1">Somos un estudio joven con una obsesión por el detalle y los espacios que perduran.</h2>
+        <p class="reveal d2"><strong>BODØ</strong> nace en Medellín en 2024 con una idea simple: el diseño no decora, <em>cuenta historias</em>. Trabajamos el interior como una experiencia — la luz, el material y el vacío al servicio de quien lo habita.</p>
+        <p class="reveal d2">Estamos construyendo algo que va más allá de los espacios.</p>
+        <div class="stats">
+          <div class="stat reveal d2"><div class="n">90<span class="paren">+</span></div><div class="l">Proyectos</div></div>
+          <div class="stat reveal d3"><div class="n">2024</div><div class="l">Fundado</div></div>
+          <div class="stat reveal d3"><div class="n">Med<span class="paren">.</span></div><div class="l">Colombia</div></div>
+        </div>
+      </div>
+      <div class="about-photo reveal d2">
+        <span class="badge">Bodø Studio</span>
+        <div class="img-cover" style="aspect-ratio:4/5">
+          <img src="images/img_dining.jpg" alt="Proceso de diseño — BODØ Studio" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec-pad" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow reveal" style="margin-bottom:20px">Preguntas frecuentes</div>
+        <h2 class="display reveal d1"><span class="paren">(</span>FA<span class="paren">)</span>Q</h2>
+      </div>
+      <p class="reveal d2">Lo que más nos preguntan antes de empezar a trabajar juntos.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo empieza un proyecto con BODØ?<span class="sign"></span></button>
+        <div class="faq-a"><p>Todo arranca con una conversación. Escuchamos tus necesidades, visitamos o estudiamos el espacio y te entregamos una propuesta de concepto antes de avanzar al diseño detallado.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Trabajan proyectos fuera de Medellín?<span class="sign"></span></button>
+        <div class="faq-a"><p>Sí. Aunque nuestra base está en Medellín, desarrollamos proyectos en otras ciudades de Colombia de forma presencial y remota, apoyados en render 3D y seguimiento de obra.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cuánto tiempo toma un proyecto de interiorismo?<span class="sign"></span></button>
+        <div class="faq-a"><p>Depende del alcance. Un diseño de espacio puede tomar de 3 a 6 semanas; un proyecto integral con obra y mobiliario a medida se planifica en cronograma según cada caso.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Ofrecen render antes de construir?<span class="sign"></span></button>
+        <div class="faq-a"><p>Siempre. Entregamos visualización 3D fotorrealista para que tomes decisiones con certeza — materiales, color e iluminación — antes de invertir en obra.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo cotizo mi proyecto?<span class="sign"></span></button>
+        <div class="faq-a"><p>Escríbenos por WhatsApp con una breve descripción del espacio y tu objetivo. Coordinamos una primera reunión sin costo para entender el alcance y darte una propuesta.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec-pad contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow reveal" style="margin-bottom:22px">Encuéntranos</div>
+        <h2 class="reveal d1"><span class="paren">(</span>LET'S<span class="paren">)</span><br/>hablar.</h2>
+        <p class="lead reveal d2">¿Tienes un espacio en mente? Cuéntanos tu idea y diseñemos algo memorable juntos.</p>
+        <a class="wa-cta reveal d2" href="https://wa.link/zkaibi" target="_blank" rel="noopener"><span class="dot"></span>Escríbenos por WhatsApp</a>
+        <div class="contact-detail reveal d3">
+          <a href="https://instagram.com/bododesign_studio" target="_blank" rel="noopener"><span class="k">Instagram</span>@bododesign_studio</a>
+          <a href="https://wa.link/zkaibi" target="_blank" rel="noopener"><span class="k">WhatsApp</span>wa.link/zkaibi</a>
+          <span><span class="k">Ubicación</span>Medellín, Colombia</span>
+        </div>
+      </div>
+      <div>
+        <form class="form reveal d2" onsubmit="return false">
+          <div class="field"><label>Nombre</label><input type="text" placeholder="Tu nombre" /></div>
+          <div class="field"><label>Correo / WhatsApp</label><input type="text" placeholder="¿Cómo te contactamos?" /></div>
+          <div class="field"><label>Tu proyecto</label><textarea placeholder="Cuéntanos sobre el espacio que quieres diseñar…"></textarea></div>
+          <button class="submit" type="submit">Enviar mensaje →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-col">
+        <div class="foot-lead">Diseñamos espacios para crear <span class="paren">(</span>memorias<span class="paren">)</span>.</div>
+      </div>
+      <div class="foot-col">
+        <h4>Navegación</h4>
+        <a href="#projects">Proyectos</a>
+        <a href="#services">Servicios</a>
+        <a href="#about">El estudio</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contacto</a>
+      </div>
+      <div class="foot-col">
+        <h4>Síguenos</h4>
+        <a href="https://instagram.com/bododesign_studio" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://wa.link/zkaibi" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a href="#top">Volver arriba ↑</a>
+      </div>
+    </div>
+    <div class="bigmark">BODØ<sup>™</sup></div>
+    <div class="foot-bottom">
+      <span>© 2026 BODØ Design Studio — Medellín, Colombia</span>
+      <span>(In)terior studio design · EST. 2024</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// nav scroll state
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => { nav.classList.toggle('scrolled', scrollY > 40); }, { passive: true });
+
+// hero image parallax + loaded class
+const heroBg = document.getElementById('heroBg');
+heroBg.addEventListener('load', () => heroBg.classList.add('loaded'), { once: true });
+if (heroBg.complete) heroBg.classList.add('loaded');
+addEventListener('scroll', () => {
+  heroBg.style.transform = `translateY(${scrollY * 0.22}px)`;
+}, { passive: true });
+
+// mobile menu
+const burger = document.getElementById('burger');
+const mm = document.getElementById('mobileMenu');
+function toggleMenu(f) {
+  const open = f !== undefined ? f : !mm.classList.contains('open');
+  mm.classList.toggle('open', open);
+  burger.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.addEventListener('click', () => toggleMenu());
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+// reveal — IntersectionObserver with failsafe
+const reveals = [...document.querySelectorAll('.reveal')];
+function forceShow(el) { el.style.transition = 'none'; el.style.opacity = '1'; el.style.transform = 'none'; el.classList.add('in'); }
+let ioFired = false;
+try {
+  const io = new IntersectionObserver((entries) => {
+    ioFired = true;
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+  reveals.forEach(el => io.observe(el));
+} catch (e) { reveals.forEach(forceShow); }
+setTimeout(() => { if (!ioFired) reveals.forEach(forceShow); }, 900);
+
+// project filter
+const fbtns = document.querySelectorAll('.filters button');
+const cards = document.querySelectorAll('#projectGrid .card');
+fbtns.forEach(b => b.addEventListener('click', () => {
+  fbtns.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const f = b.dataset.filter;
+  cards.forEach(c => {
+    const show = f === 'all' || c.dataset.cat === f;
+    c.classList.toggle('hide', !show);
+    if (show) { c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); }
+  });
+}));
+
+// faq accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', () => {
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o => {
+      if (o !== item) { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; }
+    });
+    item.classList.toggle('open', !open);
+    a.style.maxHeight = !open ? a.scrollHeight + 'px' : null;
+  });
+});
+</script>
+</body>
+</html>
